@@ -1,0 +1,89 @@
+<Window x:Class="ProductivityOverlay.Views.ConfigWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Configuración"
+        Width="340" SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent">
+
+    <Border Background="#F0000000" CornerRadius="10"
+            BorderBrush="#4400FF41" BorderThickness="1">
+        <StackPanel Margin="24,20">
+
+            <!-- Header -->
+            <DockPanel Margin="0,0,0,20">
+                <TextBlock Text="●" Foreground="#00FF41" FontSize="10" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBlock Text="CONFIGURACIÓN" Foreground="#00FF41" FontFamily="Segoe UI" FontSize="11"
+                           FontWeight="Bold" VerticalAlignment="Center"/>
+                <Button DockPanel.Dock="Right" Content="✕" Width="24" Height="24"
+                        HorizontalAlignment="Right" Background="Transparent" Foreground="#666"
+                        BorderThickness="0" FontSize="12" Cursor="Hand"
+                        Click="Cancel_Click"/>
+            </DockPanel>
+
+            <!-- Color -->
+            <TextBlock Text="COLOR DE ACENTO" Foreground="#555" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold" Margin="0,0,0,6"/>
+            <ComboBox x:Name="ColorCombo" Margin="0,0,0,18"
+                      Background="#111" Foreground="White"
+                      BorderBrush="#333" BorderThickness="1"
+                      Padding="8,6">
+                <ComboBoxItem Tag="00FF41"  Content="● Verde fosforescente" IsSelected="True" Foreground="#00FF41"/>
+                <ComboBoxItem Tag="39FF14"  Content="● Verde neón"           Foreground="#39FF14"/>
+                <ComboBoxItem Tag="00FFFF"  Content="● Cyan"                 Foreground="#00FFFF"/>
+                <ComboBoxItem Tag="FF6B00"  Content="● Naranja neón"         Foreground="#FF6B00"/>
+                <ComboBoxItem Tag="FF2D78"  Content="● Rosa neón"            Foreground="#FF2D78"/>
+            </ComboBox>
+
+            <!-- Tamaño -->
+            <TextBlock Text="TAMAÑO DE TEXTO" Foreground="#555" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold" Margin="0,0,0,6"/>
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="40"/>
+                </Grid.ColumnDefinitions>
+                <Slider x:Name="FontSlider" Grid.Column="0" Minimum="10" Maximum="22" Value="14"
+                        VerticalAlignment="Center" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                <TextBlock x:Name="FontLabel" Grid.Column="1" Foreground="#00FF41"
+                           FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
+                           HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+
+            <!-- Transparencia -->
+            <TextBlock Text="TRANSPARENCIA" Foreground="#555" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold" Margin="0,0,0,6"/>
+            <Grid Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="40"/>
+                </Grid.ColumnDefinitions>
+                <Slider x:Name="OpacitySlider" Grid.Column="0" Minimum="0.2" Maximum="1.0" Value="0.85"
+                        VerticalAlignment="Center"/>
+                <TextBlock x:Name="OpacityLabel" Grid.Column="1" Foreground="#00FF41"
+                           FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
+                           HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+
+            <!-- Botones -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Content="CANCELAR" Click="Cancel_Click"
+                        Background="#111" Foreground="#666"
+                        BorderBrush="#333" BorderThickness="1"
+                        FontFamily="Segoe UI" FontSize="11" FontWeight="Bold"
+                        Padding="0,10" Cursor="Hand"/>
+                <Button Grid.Column="2" Content="APLICAR" Click="Apply_Click"
+                        Background="#00FF41" Foreground="Black"
+                        BorderThickness="0"
+                        FontFamily="Segoe UI" FontSize="11" FontWeight="Bold"
+                        Padding="0,10" Cursor="Hand"/>
+            </Grid>
+
+        </StackPanel>
+    </Border>
+</Window>

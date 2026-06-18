@@ -1,0 +1,43 @@
+<Window x:Class="ProductivityOverlay.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Overlay"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight">
+
+    <Border Background="#CC000000" CornerRadius="8" Padding="14,8"
+            MouseLeftButtonDown="Border_MouseLeftButtonDown" Cursor="SizeAll"
+            BorderBrush="#3900FF41" BorderThickness="1">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,14,0">
+                <TextBlock Text="⏱ " Foreground="#666" FontFamily="Segoe UI" FontSize="10" VerticalAlignment="Center"/>
+                <TextBlock x:Name="TimeText" Foreground="White" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <Rectangle Width="1" Fill="#2200FF41" Margin="0,4,14,4"/>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,14,0">
+                <Ellipse x:Name="StatusDot" Width="7" Height="7" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                <TextBlock x:Name="StatusLabel" Foreground="White" FontFamily="Segoe UI" FontSize="13" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <Rectangle Width="1" Fill="#2200FF41" Margin="0,4,14,4"/>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="PRODU. " Foreground="#666" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold" VerticalAlignment="Center"/>
+                <ProgressBar x:Name="UsageBar" Height="4" Width="60"
+                             Minimum="0" Maximum="100"
+                             Background="#22FFFFFF" BorderThickness="0"
+                             VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <TextBlock x:Name="PercentLabel" Foreground="White" FontFamily="Segoe UI" FontSize="13" VerticalAlignment="Center"/>
+            </StackPanel>
+
+        </StackPanel>
+    </Border>
+</Window>
